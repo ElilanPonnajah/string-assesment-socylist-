@@ -1,13 +1,7 @@
 <?php namespace Buonzz\Template;
 
-/**
-*  A sample class
-*
-*  Use this section to define what this class is doing, the PHPDocumentator will use this
-*  to automatically generate an API documentation using this information.
-*
-*  @author yourname
-*/
+// uitwerking: een PHP class maken die lange strings inkort door het midden te vervangen met …, 
+// met meerdere versies: simpel, kort, veilig en flexibel, en tests om te controleren of alles werkt.”
 class YourClass{
 
    
@@ -28,10 +22,11 @@ class YourClass{
     * @param string $ellipsis
     * @return string
     */
-   // Implementatie 0 - Eerste werkende versie.
-   // Doel: maak de string korter door het midden te vervangen met '…'.
-   // Uitleg: als de string al kort genoeg is, teruggeven zoals die is.
-   // Anders: houd wat tekens voor en na en zet in het midden '…'.
+
+// dit is de normale versie
+// als de tekst te lang is:
+// hij houdt begin en einde
+// en zet ... in het midden
    public function shorten0(string $str, int $maxLength, string $ellipsis = '…') : string
    {
       $len = mb_strlen($str);
@@ -52,9 +47,8 @@ class YourClass{
    }
 
   
-   // Implementatie 1 - Minimalistisch.
-   //  een korte versie in één regel. Doet hetzelfde als shorten0,
-   // maar in zo weinig mogelijk statements.
+// dit doet hetzelfde als shorten0
+// maar dan in 1 regel geschreven
    public function shorten1(string $s, int $n, string $e = '…') : string
    {
       return mb_strlen($s) <= $n ? $s : (mb_substr($s, 0, (int) floor(($n - mb_strlen($e))/2)) . $e . mb_substr($s, -((int) ceil(($n - mb_strlen($e))/2))));
@@ -64,9 +58,9 @@ class YourClass{
     
     * @throws \InvalidArgumentException
     */
-   // Implementatie 2 - Robuust.
-   //  controleer of de invoer goed is. Als iets verkeerd is,
-   // geef dan een duidelijke fout (exception). Hiermee voorkom je stil falen.
+// deze versie controleert de input
+// is het wel tekst en een nummer?
+// zo niet, dan geeft hij een fout
    public function shorten2($str, $maxLength, $ellipsis = '…') : string
    {
       if (!is_string($str)) {
@@ -84,11 +78,12 @@ class YourClass{
    }
 
    
-   // Implementatie 3 - Generiek.
-   // kies een 'mode' om te bepalen welke kant je houdt:
-   // - 'balanced': houdt evenveel voor en na (standaard)
-   // - 'start': houdt alleen het begin en zet '…' aan het eind
-   // - 'end': houdt alleen het einde en zet '…' aan het begin
+// deze versie kan je instellen
+// hoe hij de tekst kort maakt:
+// balanced = begin en einde
+// start = alleen begin
+// end = alleen einde
+//
    public function shorten3(string $str, int $maxLength, string $ellipsis = '…', string $mode = 'balanced') : string
    {
       $len = mb_strlen($str);
